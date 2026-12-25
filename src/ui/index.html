@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title></title><link rel="stylesheet" href="{{editor}}.css"></head>
+<body>
+<div id="bar">
+<div id="file"><b id="op"></b><small><span id="warn-op"></span><span id="name"></span><button class="b" id="files" popovertarget="filelist" hidden></button></small></div>
+<div id="progress"><span id="pips"></span><span id="left" role="status"></span><button class="b" id="easy" hidden><span></span><kbd data-key="easy"></kbd></button></div>
+<span><button class="b" id="prev" data-text="prev"><kbd data-key="prev"></kbd></button><button class="b" id="next" data-text="next"><kbd data-key="next"></kbd></button></span>
+<span><button class="b" id="undo" data-text="undo"><kbd>Ctrl+Z</kbd></button><button class="b" id="redo" data-text="redo"><kbd>Ctrl+Y</kbd></button></span>
+<span><button class="b" id="check" data-title="checkTitle"><span></span><kbd data-key="review"></kbd></button></span>
+<span><button class="b" id="other" data-text="other" hidden><kbd>Ctrl+O</kbd></button><button class="b" id="cancel" data-title="cancelTitle" data-text="cancel"></button><button class="b" id="save" data-text="save" disabled><kbd data-key="save"></kbd></button></span>
+<span id="note" role="alert"></span><span id="draft" role="status" hidden><span></span><button class="b" id="draft-do"></button><button class="b" id="draft-close" data-text="close"></button></span></div>
+<div id="main">
+<div id="work"><div id="strip"></div>
+<div id="heads"><div id="h-local"><b>LOCAL</b><span></span></div><div></div><div><b data-text="result"></b><span data-text="resultNote"></span></div><div></div><div id="h-remote"><b>REMOTE</b><span></span></div></div>
+<div id="panes"><div id="local"></div><div id="gut-local" class="gut"></div><div id="result"></div><div id="gut-remote" class="gut"></div><div id="remote"></div><div id="resulthead"><b data-text="result"></b><span data-text="resultNote"></span></div></div>
+<div id="zoom" hidden></div></div>
+<div id="map" aria-hidden="true"></div>
+<div id="grip" role="separator" aria-orientation="vertical" data-label="grip" aria-valuemin="180" aria-valuemax="400" tabindex="0"></div>
+<div id="review" hidden></div></div>
+<div id="more" popover="auto"></div>
+<div id="view" popover></div>
+<dialog id="keys"></dialog>
+<div id="filelist" popover="auto"></div>
+<div id="start" hidden><div>
+<header><h1>MergeBelay</h1><span id="git-state" role="status"></span><button class="b" id="git-open"></button></header>
+<div class="tabs" role="tablist"><button class="b" role="tab" id="tab-compare" aria-controls="in-compare" data-text="tabCompare"></button><button class="b" role="tab" id="tab-paste" aria-controls="in-paste" data-text="tabPaste"></button><button class="b" role="tab" id="tab-merge" aria-controls="in-merge" data-text="tabMerge"></button></div>
+<section id="in-compare" class="slots" role="tabpanel" aria-labelledby="tab-compare" hidden>
+<button data-pick="compare-local"><b data-text="before"></b><span></span><span></span></button><button data-pick="compare-remote"><b data-text="after"></b><span></span><span></span></button></section>
+<section id="in-paste" class="paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
+<label><b data-text="before"></b><textarea id="paste-before" spellcheck="false"></textarea></label><label><b data-text="after"></b><textarea id="paste-after" spellcheck="false"></textarea></label><button class="b main" id="paste-go" data-text="pasteGo" disabled></button></section>
+<section id="in-merge" class="slots" role="tabpanel" aria-labelledby="tab-merge" hidden>
+<button data-pick="merge-local"><b data-text="mine"></b><span></span><span></span></button><button data-pick="merge-remote"><b data-text="theirs"></b><span></span><span></span></button><button data-pick="merge-base"><b data-text="origin"></b><span></span><span></span></button><button data-pick="merge-merged"><b data-text="saveTo"></b><span></span><span></span></button><button class="b main" id="go-merge" data-text="goMerge" disabled></button></section>
+<p id="start-note" role="status"></p></div></div>
+<dialog id="register"><h2 data-text="regTitle"></h2><p id="register-state" role="status"></p><p data-text="regNote"></p><pre id="register-lines"></pre>
+<div class="foot"><button class="b" id="unregister" data-text="regRemove" disabled></button><span><button class="b main" id="do-register" data-text="regAdd"></button><button class="b" id="register-close" data-text="close"></button></span></div></dialog>
+<div id="stop" hidden><div><h1 data-text="stopTitle"></h1><p id="stop-reason"></p><p data-text="stopNote"></p><button class="b" id="stop-close" data-text="close"></button></div></div>
+<script type="module" src="{{editor}}.js"></script></body></html>

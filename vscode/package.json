@@ -1,0 +1,25 @@
+{
+  "name": "mergebelay",
+  "displayName": "MergeBelay",
+  "description": "%description%",
+  "publisher": "local",
+  "version": "0.1.2",
+  "license": "MIT",
+  "private": true,
+  "engines": { "vscode": "^1.100.0" },
+  "main": "./dist/extension.cjs",
+  "activationEvents": [],
+  "extensionKind": ["workspace"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [{ "command": "mergebelay.open", "title": "%open%" }],
+    "menus": {
+      "scm/resourceState/context": [{ "command": "mergebelay.open", "when": "scmProvider == git && scmResourceGroup == merge", "group": "navigation" }],
+      "editor/title": [{ "command": "mergebelay.open", "when": "resourceScheme == file && resourcePath in git.mergeChanges", "group": "navigation" }],
+      "editor/title/context": [{ "command": "mergebelay.open", "when": "resourceScheme == file && resourcePath in git.mergeChanges" }]
+    }
+  }
+}
