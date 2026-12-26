@@ -35,9 +35,11 @@
 
 ### macOS と Linux のアプリ
 
+**配布は次の版から。** 今のリリース(0.1.2)には、macOS と Linux 用のファイルはまだない。
+
 macOS 版は試験版で、実機での日本語入力とトラックパッドの操作は確かめていない。
 
-1. [最新のリリース](https://github.com/rmagiga/mergebelay/releases/latest) から、macOS は `mergebelay-<版>-macos-universal.zip`、Linux は `mergebelay-<版>-linux-x64.tar.gz` をダウンロードして展開する。
+1. 次の版が出たら、[最新のリリース](https://github.com/rmagiga/mergebelay/releases/latest) から、macOS は `mergebelay-<版>-macos-universal.zip`、Linux は `mergebelay-<版>-linux-x64.tar.gz` をダウンロードして展開する。
 2. アプリを開き、右上の「git に登録する…」から登録する。
 3. 競合したら、リポジトリの中で `git mergetool` を実行する。
 
