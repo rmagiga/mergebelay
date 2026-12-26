@@ -48,9 +48,10 @@ jobs:
       - if: runner.os == 'macOS'
         run: defaults write -g AppleLanguages -array ja
       - if: runner.os != 'Windows'
-        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
-      - if: runner.os != 'Windows'
         run: npm run test:build
+      # 画面のファイル(dist)がないと、Rust の側は組み立てられない
+      - if: runner.os != 'Windows'
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
       - if: runner.os == 'macOS'
         run: npm run test:app
       - if: runner.os == 'Linux'
