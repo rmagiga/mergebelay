@@ -22,7 +22,8 @@ declare module 'node:assert/strict' {
 declare module 'node:fs' {
   export function readFileSync(path: string | URL): Uint8Array;
   export function readFileSync(path: string | URL, encoding: 'utf8'): string;
-  export function readdirSync(path: string, options?: { recursive?: boolean }): string[];
+  export function existsSync(path: string | URL): boolean;
+  export function readdirSync(path: string | URL, options?: { recursive?: boolean }): string[];
 }
 declare module 'node:path' {
   interface Path { join(...parts: string[]): string; dirname(path: string): string }

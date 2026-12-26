@@ -1,7 +1,7 @@
 // 英語の文書が、日本語の文書や画面の言葉とずれないことを確かめる
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { en } from '../src/core/messages-en.ts';
 
 const read = (file: string) => readFileSync(new URL('../' + file, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
@@ -27,4 +27,20 @@ test('英語の README は、日本語を含まず、英語の導入手順を指
   assert.doesNotMatch(readme, JAPANESE);
   assert.match(readme, /\]\(docs\/installation\.md\)/);
   assert.match(read('README.md'), /\]\(README\.en\.md\)/);
+});
+test('README は、画面の画像があり、使い方と開発の説明を別の文書に任せる', () => {
+  for (const [readme, use, dev, image] of [['README.md', '使い方.md', '開発.md', 'merge-ja'], ['README.en.md', 'user-guide.md', 'development.md', 'merge-en']] as const) {
+    const text = read(readme);
+    for (const x of [`](docs/${use})`, `](docs/${dev})`, `docs/images/${image}.png`]) assert.ok(text.includes(x), `${readme} に ${x}`);
+    assert.doesNotMatch(text, /npm |cargo |src\//);
+  }
+});
+test('使い方のキーの表は、導入手順と同じ', () => {
+  for (const file of ['docs/使い方.md', 'docs/user-guide.md']) assert.deepEqual(keys(read(file)), keys(ja), file);
+  for (const file of ['docs/user-guide.md', 'docs/development.md']) assert.doesNotMatch(read(file), JAPANESE);
+});
+test('文書のリンクと画像の先がある', () => {
+  for (const file of ['README.md', 'README.en.md', 'DESIGN.md', ...readdirSync(new URL('../docs/', import.meta.url)).filter(f => f.endsWith('.md')).map(f => 'docs/' + f)]) {
+    for (const m of read(file).matchAll(/\]\(<?([^)>#\s]+)|(?:src|srcset)="([^"]+)"/g)) { const to = m[1] ?? m[2]!; if (!/^https?:/.test(to)) assert.ok(existsSync(new URL(to, new URL('../' + file, import.meta.url))), `${file}: ${to}`); }
+  }
 });
