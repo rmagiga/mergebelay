@@ -76,8 +76,8 @@ function inspect(b) {
   const extra = dlls.filter(d => /^(vcruntime|msvcp|webview2loader|concrt)/.test(d)); if (extra.length) throw new Error('Windows に入っていない部品が要ります: ' + extra.join('、'));
   leaks(b);
 }
-/** 組み立てた人のフォルダ名と、動作テスト用の入口が残っていないかを調べる */
+/** 組み立てた人のフォルダ名と、動作テスト用の入口が残っていないかを調べる。入口は、main.rs の selftest にしかない文で見分ける */
 function leaks(b) {
   const all = [b.toString('latin1'), b.toString('utf16le'), b.subarray(1).toString('utf16le')], user = homedir();
-  for (const [what, words] of [['組み立てた人のフォルダ名', [user, user.replaceAll('\\', '/'), resolve('.'), resolve('.').replaceAll('\\', '/')]], ['動作テスト用の入口', ['close_window']]]) for (const w of words) if (all.some(t => t.toLowerCase().includes(w.toLowerCase()) || t.includes(Buffer.from(w).toString('latin1')))) throw new Error(`実行ファイルに${what}が残っています`);
+  for (const [what, words] of [['組み立てた人のフォルダ名', [user, user.replaceAll('\\', '/'), resolve('.'), resolve('.').replaceAll('\\', '/')]], ['動作テスト用の入口', ['report is missing']]]) for (const w of words) if (all.some(t => t.toLowerCase().includes(w.toLowerCase()) || t.includes(Buffer.from(w).toString('latin1')))) throw new Error(`実行ファイルに${what}が残っています`);
 }
