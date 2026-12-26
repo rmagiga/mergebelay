@@ -35,11 +35,9 @@ The app is not signed, so Windows may show a warning the first time you open it.
 
 ### The macOS and Linux app
 
-**Available from the next version.** The current release (0.1.2) does not include files for macOS or Linux yet.
-
 The macOS version is a preview: input methods and trackpad gestures have not been checked on a real Mac.
 
-1. Once the next version is out, download `mergebelay-<version>-macos-universal.zip` (macOS) or `mergebelay-<version>-linux-x64.tar.gz` (Linux) from the [latest release](https://github.com/rmagiga/mergebelay/releases/latest) and extract it.
+1. Download `mergebelay-<version>-macos-universal.zip` (macOS) or `mergebelay-<version>-linux-x64.tar.gz` (Linux) from the [latest release](https://github.com/rmagiga/mergebelay/releases/latest) and extract it.
 2. Open the app and register it with "Register with git…" at the top right.
 3. When you hit a conflict, run `git mergetool` inside the repository.
 
