@@ -12,7 +12,9 @@ fn os() -> bool {
     extern "system" { fn GetUserDefaultUILanguage() -> u16; }
     is_ja(unsafe { GetUserDefaultUILanguage() })
 }
-#[cfg(not(windows))]
+#[cfg(target_os = "macos")]
+fn os() -> bool { is_ja_locale(&crate::mac::language()) }
+#[cfg(not(any(windows, target_os = "macos")))]
 fn os() -> bool { is_ja_locale(&["LC_ALL", "LC_MESSAGES", "LANG"].iter().find_map(|k| std::env::var(k).ok().filter(|v| !v.is_empty())).unwrap_or_default()) }
 
 /// テストの結果は、動かす機械の言語に左右されないように、日本語にする
@@ -30,6 +32,6 @@ mod tests {
     #[test]
     fn 日本語は_地域が違っても日本語とする() {
         assert!(is_ja(0x0411) && !is_ja(0x0409) && !is_ja(0x0804));
-        assert!(is_ja_locale("ja_JP.UTF-8") && !is_ja_locale("en_US.UTF-8") && !is_ja_locale(""));
+        assert!(is_ja_locale("ja_JP.UTF-8") && is_ja_locale("ja-JP") && !is_ja_locale("en_US.UTF-8") && !is_ja_locale(""));
     }
 }

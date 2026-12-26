@@ -23,7 +23,9 @@ pub struct State {
 
 /// 登録で書き込むもの。cmd は git が sh で動かすので、場所は引用符で囲む
 fn entries(exe: &str) -> Vec<(&'static str, String)> {
-    let exe = format!("'{}'", exe.replace('\\', "/").replace('\'', r"'\''"));
+    // Windows のほかでは、\ も名前に使える文字
+    let exe = if cfg!(windows) { exe.replace('\\', "/") } else { exe.into() };
+    let exe = format!("'{}'", exe.replace('\'', r"'\''"));
     vec![
         ("mergetool.mergebelay.cmd", format!(r#"{exe} --base="$BASE" --local="$LOCAL" --remote="$REMOTE" --merged="$MERGED""#)),
         ("mergetool.mergebelay.trustExitCode", "true".into()),
@@ -42,7 +44,8 @@ fn saved(key: &str) -> String { format!("mergebelay.{}", key.replace('.', "-")) 
 
 impl Config {
     fn run(&self, args: &[&str]) -> Result<Output, String> {
-        git::command(&std::env::temp_dir()).arg("config").args(&self.0).args(args).output().map_err(|e| format!("{}: {e}", tr!("git を実行できません", "Cannot run git")))
+        // 理由の文を読み分けるので、git の言葉を固定する
+        git::command(&std::env::temp_dir()).env("LC_ALL", "C").arg("config").args(&self.0).args(args).output().map_err(|e| format!("{}: {e}", tr!("git を実行できません", "Cannot run git")))
     }
     /// git config は、指定がないと 1、消すものがないと 5 で終わる
     fn check(&self, args: &[&str], none: i32) -> Result<Option<String>, String> {
@@ -83,6 +86,8 @@ impl Config {
         })
     }
     pub fn add(&self, exe: &str) -> Result<(), String> {
+        // macOS は、受け取ったままの場所で開いたアプリを、開くたびに変わる場所へ移して動かす
+        if exe.contains("/AppTranslocation/") { return Err(tr!("先に MergeBelay.app を「アプリケーション」フォルダへ移してから、開き直してください", "Move MergeBelay.app to the Applications folder first, then open it again")); }
         let entries = entries(exe);
         let now = self.all()?;
         let of = |key: &str| now.get(&key.to_lowercase());
@@ -129,7 +134,7 @@ mod tests {
         /// 本物の全体設定には触れず、このファイルを全体設定の代わりにする
         fn config(&self, text: &str) -> Config { let f = self.0.join("gitconfig"); fs::write(&f, text).unwrap(); Config(vec!["--file".into(), f.into()]) }
     }
-    const EXE: &str = r"C:\Tools\mergebelay\mergebelay.exe";
+    const EXE: &str = if cfg!(windows) { r"C:\Tools\mergebelay\mergebelay.exe" } else { "/opt/tools/mergebelay" };
 
     #[test]
     fn 登録すると_マージと差分の道具になる() {
@@ -140,8 +145,15 @@ mod tests {
         assert!(s.registered && s.here);
         assert_eq!(c.get("merge.tool").unwrap().as_deref(), Some("mergebelay"));
         assert_eq!(c.get("diff.tool").unwrap().as_deref(), Some("mergebelay"));
-        assert_eq!(c.get("mergetool.mergebelay.cmd").unwrap().unwrap(), r#"'C:/Tools/mergebelay/mergebelay.exe' --base="$BASE" --local="$LOCAL" --remote="$REMOTE" --merged="$MERGED""#);
+        assert_eq!(c.get("mergetool.mergebelay.cmd").unwrap().unwrap(), format!(r#"'{}' --base="$BASE" --local="$LOCAL" --remote="$REMOTE" --merged="$MERGED""#, EXE.replace('\\', "/")));
         assert!(!c.state(r"D:\other\mergebelay.exe").unwrap().here);
+    }
+
+    #[test]
+    fn macos_が一時的に移した場所は_登録しない() {
+        let t = Temp::new("moved"); let c = t.config("");
+        assert!(c.add("/private/var/folders/x/AppTranslocation/1-2/d/MergeBelay.app/Contents/MacOS/mergebelay").is_err());
+        assert!(!c.state(EXE).unwrap().registered);
     }
 
     #[test]
@@ -174,7 +186,7 @@ mod tests {
     #[test]
     fn 空白や引用符を含む場所でも_git_mergetool_が呼べる() {
         let t = Temp::new("path"); let c = t.config("[user]\n\tname = a\n\temail = a@example.com\n");
-        let dir = t.0.join("it's a $dir"); fs::create_dir_all(&dir).unwrap();
+        let dir = t.0.join(if cfg!(windows) { "it's a $dir" } else { r"it's a $dir\x" }); fs::create_dir_all(&dir).unwrap();
         let fake = dir.join("fake tool");
         fs::write(&fake, "#!/bin/sh\nfor a in \"$@\"; do case $a in --merged=*) echo ok > \"${a#--merged=}\";; esac; done\n").unwrap();
         #[cfg(unix)]

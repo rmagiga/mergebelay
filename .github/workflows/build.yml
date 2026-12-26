@@ -1,4 +1,4 @@
-# 製品用のアプリを組み立てられるかの確認。macOS は消費が大きいので、手動かタグのときだけ動かす
+# 3つの OS で配布物を組み立てる。macOS と Linux は、実際のアプリの動作テストも通す。macOS は消費が大きいので、手動かタグのときだけ動かす
 name: 組み立て
 
 on:
@@ -16,10 +16,10 @@ concurrency:
 jobs:
   build:
     strategy:
-      # 片方が失敗しても、もう片方の結果を見る
+      # どれかが失敗しても、ほかの結果を見る
       fail-fast: false
       matrix:
-        os: [windows-2025, macos-15]
+        os: [windows-2025, macos-15, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     env:
@@ -36,5 +36,31 @@ jobs:
           package-manager-cache: false
       - run: rustup toolchain install 1.100.1 --profile minimal --no-self-update
       - run: npm ci
-      - run: npm run build
-      - run: cargo build --release --locked --features custom-protocol --manifest-path src-tauri/Cargo.toml
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev xvfb xauth dbus-x11
+          sudo locale-gen ja_JP.UTF-8
+      # 配布物は Intel と Apple シリコンの両方で動く形にする
+      - if: runner.os == 'macOS'
+        run: rustup target add --toolchain 1.100.1 aarch64-apple-darwin x86_64-apple-darwin
+      # 動作テストは日本語の画面で確かめる
+      - if: runner.os == 'macOS'
+        run: defaults write -g AppleLanguages -array ja
+      - if: runner.os != 'Windows'
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+      - if: runner.os != 'Windows'
+        run: npm run test:build
+      - if: runner.os == 'macOS'
+        run: npm run test:app
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a -s '-screen 0 1600x1000x24' dbus-run-session npm run test:app
+        env:
+          LANG: ja_JP.UTF-8
+      - run: npm run package
+      # リリースには自動で載せない。ここから受け取り、確かめてから手で載せる
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mergebelay-${{ runner.os }}
+          path: release/*
+          if-no-files-found: error

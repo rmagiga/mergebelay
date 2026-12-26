@@ -5,6 +5,10 @@ mod cli;
 mod drafts;
 mod git;
 mod lang;
+#[cfg(target_os = "linux")]
+mod linux;
+#[cfg(target_os = "macos")]
+mod mac;
 mod notify;
 mod pick;
 mod register;
@@ -94,8 +98,10 @@ fn starting(args: State<Args>) -> bool { args.mode == Mode::Start }
 fn pick_file(window: tauri::WebviewWindow, save: bool, title: String, name: String) -> Option<String> {
     #[cfg(windows)]
     return pick::choose(window.hwnd().map(|h| h.0 as isize).unwrap_or(0), save, title, name);
-    #[cfg(not(windows))]
-    { let _ = (window, save, title, name); None }
+    #[cfg(target_os = "linux")]
+    return linux::choose(&window, save, title, name);
+    #[cfg(target_os = "macos")]
+    { let _ = window; mac::choose(save, title, name) }
 }
 
 /// 選んだファイルを引数にして開き直す
@@ -145,7 +151,8 @@ fn reopen(app: &tauri::AppHandle, mut next: Vec<std::ffi::OsString>) -> Result<(
 fn dragged(window: &tauri::Window, event: &tauri::DragDropEvent) {
     use tauri::{DragDropEvent::{Drop, Enter, Over}, Manager};
     if !starting(window.state::<Args>()) { return; }
-    let scale = window.scale_factor().unwrap_or(1.0);
+    // Windows だけが画面の実際の点で届き、ほかは拡大率を除いた値で届く
+    let scale = if cfg!(windows) { window.scale_factor().unwrap_or(1.0) } else { 1.0 };
     let told = match event {
         Enter { position, .. } | Over { position } => serde_json::json!({ "at": [position.x / scale, position.y / scale] }),
         Drop { paths, .. } if !paths.iter().all(|p| p.is_file()) => serde_json::json!({ "folder": true }),
@@ -257,6 +264,10 @@ fn no_webview() -> String {
     tr!("画面の表示に使う Microsoft Edge WebView2 ランタイムが見つかりません。\nMicrosoft の公式ページから「エバーグリーン」版を導入してください。\nhttps://developer.microsoft.com/microsoft-edge/webview2/",
         "The Microsoft Edge WebView2 Runtime, which draws the window, was not found.\nInstall the \"Evergreen\" version from Microsoft.\nhttps://developer.microsoft.com/microsoft-edge/webview2/")
 }
+#[cfg(target_os = "linux")]
+fn no_display() -> String {
+    tr!("画面に接続できません。デスクトップの端末から開いてください。SSH では ssh -X を使います。", "Cannot connect to a display. Open it from a terminal on the desktop, or use ssh -X over SSH.")
+}
 #[cfg(not(windows))]
 fn no_webview() -> String { tr!("画面の表示に使う WebView が見つかりません。", "The WebView used to draw the window was not found.") }
 
@@ -272,6 +283,8 @@ fn main() {
         Ok(cli::Cli::Version) => quit(env!("CARGO_PKG_VERSION"), 0),
         Err(e) => quit(&format!("{e}\n\n{}", cli::usage()), 2),
     };
+    #[cfg(target_os = "linux")]
+    if !linux::has_display() { quit(&no_display(), 2) }
     // 確かめずに進むと、画面の部品がない環境では何も出ずに落ちる
     if let Err(e) = tauri::webview_version() { quit(&format!("{}\n\n{e}", no_webview()), 2) }
     // 比較は git に解決を伝えないので、どう閉じても成功で終える
@@ -290,7 +303,8 @@ fn main() {
     }
     let right_seen = RightSeen(Mutex::new(files.get("remote").cloned().unwrap_or_default()));
     let page = if cfg!(feature = "selftest") { format!("{}.html", extra.get("editor").map(String::as_str).unwrap_or("cm")) } else { "index.html".into() };
-    #[cfg(windows)]
+    // macOS の画面の部品は、作業フォルダを変えられない
+    #[cfg(not(target_os = "macos"))]
     let data = extra.get("data").map(std::path::PathBuf::from);
     let draft_dir = extra.get("drafts").map(std::path::PathBuf::from);
     // 動作テストが、利用者の設定を読み書きしないようにする
@@ -300,6 +314,8 @@ fn main() {
     let seen = Seen(merged.as_ref().and_then(|p| fs::read(p).ok()));
 
     let app = tauri::Builder::default().manage(args).manage(Files(files)).manage(seen).manage(right_seen).on_window_event(on_window);
+    #[cfg(target_os = "macos")]
+    let app = app.menu(mac::menu).on_menu_event(mac::on_menu);
     #[cfg(not(feature = "selftest"))]
     let app = app.invoke_handler(commands![]);
     #[cfg(feature = "selftest")]
@@ -320,12 +336,18 @@ fn main() {
                 Some(d) => w.data_directory(d),
                 None => { let s = slot::take(&app.path().app_local_data_dir()?); let w = w.data_directory(s.dir.clone()); app.manage(s); w }
             };
+            #[cfg(target_os = "linux")]
+            let w = match data { Some(d) => w.data_directory(d), None => w };
             // ここで誤りを返すと、理由が出ないまま落ちる
             if let Err(e) = w.build() { quit(&tr!("画面を開けません: {e}", "Cannot open the window: {e}"), 2) }
             Ok(())
         })
         .build(tauri::generate_context!());
     let app = match app { Ok(a) => a, Err(e) => quit(&tr!("画面を開けません: {e}", "Cannot open the window: {e}"), 2) };
-    let code = app.run_return(|_, _| {});
+    let code = app.run_return(|_, _event| {
+        // macOS では、Dock の「終了」やログアウトのとき、OS がここへ戻さずに 0 で終える。保存していないのに解決済みにならないよう、先に終える
+        #[cfg(target_os = "macos")]
+        if let tauri::RunEvent::Exit = _event { std::process::exit(CODE.load(Ordering::SeqCst)); }
+    });
     std::process::exit(if CODE.load(Ordering::SeqCst) == 0 { 0 } else if code == 0 { 1 } else { code });
 }

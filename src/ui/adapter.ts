@@ -69,7 +69,7 @@ export interface Adapter extends ResultEditor {
 export interface Editor { name: string; create(): Adapter }
 
 /** style.css の --mono と同じ。CSS の変数を読めない編集部品が使う */
-export const MONO = 'Consolas, "MS Gothic", monospace';
+export const MONO = 'Consolas, Menlo, "MS Gothic", "DejaVu Sans Mono", "Noto Sans Mono CJK JP", monospace';
 /** 行の中の印に付けるクラス名と範囲。消えた位置は、隣の文字の端に線を引いて示す */
 export function markSpan(k: Mark, text: string) {
   if (k.cut) return k.from < text.length ? { from: k.from, to: k.from + 1, cls: 'w-cut' } : { from: text.length - 1, to: text.length, cls: 'w-cut-end' };

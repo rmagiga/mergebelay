@@ -33,19 +33,27 @@
 
 アプリには署名がないため、初めて開くときに Windows が警告を出すことがある。必要なものと、手で設定する方法は [導入手順](docs/導入手順.md) にある。
 
+### macOS と Linux のアプリ
+
+macOS 版は試験版で、実機での日本語入力とトラックパッドの操作は確かめていない。
+
+1. [最新のリリース](https://github.com/rmagiga/mergebelay/releases/latest) から、macOS は `mergebelay-<版>-macos-universal.zip`、Linux は `mergebelay-<版>-linux-x64.tar.gz` をダウンロードして展開する。
+2. アプリを開き、右上の「git に登録する…」から登録する。
+3. 競合したら、リポジトリの中で `git mergetool` を実行する。
+
+必要なものと、macOS で初めて開くときの手順は [macOS と Linux の導入手順](docs/導入手順-macOS-Linux.md) にある。
+
 ### VS Code の拡張機能
 
 1. [最新のリリース](https://github.com/rmagiga/mergebelay/releases/latest) から `mergebelay-<版>.vsix` をダウンロードする。
 2. VS Code の拡張機能の画面で、右上の「…」から「VSIX からのインストール…」を選ぶ。
 3. ソース管理の「変更の競合」にあるファイルを右クリックし、「MergeBelay で競合を解決」を選ぶ。
 
-macOS と Linux 用のアプリはまだない。
-
 ## 文書
 
 | 読む人 | 文書 |
 | --- | --- |
-| 使う人 | [導入手順](docs/導入手順.md)、[使い方](docs/使い方.md) |
+| 使う人 | 導入手順([Windows](docs/導入手順.md)、[macOS と Linux](docs/導入手順-macOS-Linux.md))、[使い方](docs/使い方.md) |
 | 開発する人 | [開発の手引き](docs/開発.md)、[設計](docs/設計.md)、[用語集](docs/用語集.md)、[画面の設計](DESIGN.md) |
 
 ## ライセンス

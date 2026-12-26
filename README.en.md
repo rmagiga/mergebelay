@@ -33,13 +33,21 @@ A merge tool where you can check your conflict resolutions and go back on them. 
 
 The app is not signed, so Windows may show a warning the first time you open it. See the [installation guide](docs/installation.md) for the requirements and for setting it up by hand.
 
+### The macOS and Linux app
+
+The macOS version is a preview: input methods and trackpad gestures have not been checked on a real Mac.
+
+1. Download `mergebelay-<version>-macos-universal.zip` (macOS) or `mergebelay-<version>-linux-x64.tar.gz` (Linux) from the [latest release](https://github.com/rmagiga/mergebelay/releases/latest) and extract it.
+2. Open the app and register it with "Register with git…" at the top right.
+3. When you hit a conflict, run `git mergetool` inside the repository.
+
+See the [installation guide for macOS and Linux](docs/installation-macos-linux.md) for the requirements and for opening it the first time on macOS.
+
 ### The VS Code extension
 
 1. Download `mergebelay-<version>.vsix` from the [latest release](https://github.com/rmagiga/mergebelay/releases/latest).
 2. In the Extensions view of VS Code, choose "Install from VSIX..." from the "..." menu at the top right.
 3. Right-click a file under "Merge Changes" in Source Control and choose "Resolve Conflicts in MergeBelay".
-
-There is no app for macOS or Linux yet.
 
 ## Documents
 

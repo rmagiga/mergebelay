@@ -68,7 +68,7 @@
 
 ## 4. 文字
 - UI: `"Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", sans-serif`、`13px`、行間 `1.5`（日本語のため詰めない）。補足は `12px`。
-- コード: `Consolas, "MS Gothic", monospace`、標準は `13px` / 行 `19px`(「表示」で変えられる。行の高さは大きさに合わせる)。`"Cascadia Code"` は足さない。測ると、全角の幅は半角の1.84倍で、今の1.96倍より2倍から離れる。1列に入る文字も約6%減る（13px のとき）。
+- コード: `Consolas, Menlo, "MS Gothic", "DejaVu Sans Mono", "Noto Sans Mono CJK JP", monospace`、標準は `13px` / 行 `19px`(「表示」で変えられる。行の高さは大きさに合わせる)。`"Cascadia Code"` は足さない。測ると、全角の幅は半角の1.84倍で、今の1.96倍より2倍から離れる。1列に入る文字も約6%減る（13px のとき）。
 - 英字の大文字化や字間の調整はしない（日本語では効かず、ノイズになる）。
 
 ## 5. 部品の規則

@@ -27,13 +27,15 @@ pub fn write_if_same(path: &Path, data: &[u8], seen: Option<&[u8]>) -> io::Resul
     write(path, data).map(|_| true)
 }
 
+fn read_only() -> io::Error { io::Error::new(io::ErrorKind::PermissionDenied, tr!("出力先が読み取り専用です", "The output file is read-only")) }
+
 #[cfg(windows)]
 fn replace(tmp: &Path, path: &Path) -> io::Result<()> {
     use std::{ffi::c_void, os::windows::ffi::OsStrExt, ptr::null};
     #[link(name = "kernel32")]
     extern "system" { fn ReplaceFileW(to: *const u16, from: *const u16, backup: *const u16, flags: u32, a: *const c_void, b: *const c_void) -> i32; }
     if !path.exists() { return fs::rename(tmp, path); }
-    if fs::metadata(path)?.permissions().readonly() { return Err(io::Error::new(io::ErrorKind::PermissionDenied, tr!("出力先が読み取り専用です", "The output file is read-only"))); }
+    if fs::metadata(path)?.permissions().readonly() { return Err(read_only()); }
     let w = |p: &Path| p.as_os_str().encode_wide().chain([0]).collect::<Vec<u16>>();
     // 名前の変更と違い、元のファイルのアクセス権を引き継ぐ
     if unsafe { ReplaceFileW(w(path).as_ptr(), w(tmp).as_ptr(), null(), 0, null(), null()) } != 0 { return Ok(()); }
@@ -42,7 +44,11 @@ fn replace(tmp: &Path, path: &Path) -> io::Result<()> {
 
 #[cfg(not(windows))]
 fn replace(tmp: &Path, path: &Path) -> io::Result<()> {
-    if let Ok(m) = fs::metadata(path) { fs::set_permissions(tmp, m.permissions())?; }
+    if let Ok(m) = fs::metadata(path) {
+        // 名前の変更は、読み取り専用のファイルでも通ってしまう
+        if m.permissions().readonly() { return Err(read_only()); }
+        fs::set_permissions(tmp, m.permissions())?;
+    }
     fs::rename(tmp, path)
 }
 
@@ -77,11 +83,11 @@ mod tests {
             // ほかのアプリが開いていて、入れ替えられない状態
             let held = fs::OpenOptions::new().read(true).share_mode(1).open(&p).unwrap();
             assert!(write(&p, b"new").is_err()); drop(held);
-            let mut a = fs::metadata(&p).unwrap().permissions(); a.set_readonly(true); fs::set_permissions(&p, a.clone()).unwrap();
-            assert!(write(&p, b"new").is_err());
-            #[allow(clippy::permissions_set_readonly_false)]
-            a.set_readonly(false); fs::set_permissions(&p, a).unwrap();
         }
+        let mut a = fs::metadata(&p).unwrap().permissions(); a.set_readonly(true); fs::set_permissions(&p, a.clone()).unwrap();
+        assert!(write(&p, b"new").is_err());
+        #[allow(clippy::permissions_set_readonly_false)]
+        a.set_readonly(false); fs::set_permissions(&p, a).unwrap();
         assert!(write(&d, b"new").is_err()); assert!(write(&d.join("none").join("a.txt"), b"new").is_err());
         assert_eq!(fs::read(&p).unwrap(), b"keep"); assert_eq!(names(&d), ["a.txt"]);
         fs::remove_dir_all(d).unwrap();

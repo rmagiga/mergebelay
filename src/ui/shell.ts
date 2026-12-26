@@ -13,9 +13,9 @@ import { Gutters } from './gutter.ts';
 import { OverviewMap } from './map.ts';
 import { Pips } from './pips.ts';
 import { why } from '../core/why.ts';
-import { dialogOpen, el, findKey, keyName, make, type Who } from './parts.ts';
+import { dialogOpen, el, findKey, keyName, make, pressed, type Who } from './parts.ts';
 import { loadSaved, readSaved, writeSaved } from './saved.ts';
-import { ACTIONS, keyOf, type KeyAction } from '../core/keys.ts';
+import { ACTIONS, type KeyAction } from '../core/keys.ts';
 import { currentKeys, onKeys, shown } from './keyset.ts';
 import { RegionMenu } from './region-menu.ts';
 import { viewMenu, type ViewMenu } from './view-menu.ts';
@@ -147,7 +147,7 @@ async function open({ name, create }: Editor, host: MergeHost, views: ViewMenu):
   };
   window.addEventListener('keydown', e => {
     if (e.isComposing || dialogOpen()) return;
-    const k = keyOf(e), a = ACTIONS.find(a => currentKeys()[a] === k);
+    const k = pressed(e), a = ACTIONS.find(a => currentKeys()[a] === k);
     if (a) { e.preventDefault(); e.stopPropagation(); void run[a](); }
   }, true);
   findKey(() => ad.find());
