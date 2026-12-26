@@ -71,7 +71,7 @@ Drag the border to change the width of the list.
 - **Copy report:** turns how each conflict was resolved into Markdown text. The window closes when you finish, so copy it before saving.
 - **Copy handoff:** turns the unresolved conflicts, with the base, both sides, the reasons and your notes, into text for someone who can decide.
 
-Progress is stored in `%LOCALAPPDATA%\local.mergebelay\drafts` and deleted by "Save & exit". Anything left is deleted when you open the app more than 14 days after it was last written. If any of the three input files has changed, the saved progress is not used and you are told.
+Progress is stored in `%LOCALAPPDATA%\local.mergebelay\drafts` on Windows, `~/Library/Application Support/local.mergebelay/drafts` on macOS and `~/.local/share/local.mergebelay/drafts` on Linux, and deleted by "Save & exit". Anything left is deleted when you open the app more than 14 days after it was last written. If any of the three input files has changed, the saved progress is not used and you are told.
 
 ## Adjusting the view
 

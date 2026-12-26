@@ -1,7 +1,7 @@
 // 今のキー割り当てと、それを変える小窓。次に開いたときも同じにする
 import { t } from '../core/messages.ts';
-import { ACTIONS, DEFAULT_KEYS, assign, keyOf, parseKeys, saveKeys, type KeyAction, type Keys } from '../core/keys.ts';
-import { button, keyName, make } from './parts.ts';
+import { ACTIONS, DEFAULT_KEYS, assign, parseKeys, saveKeys, type KeyAction, type Keys } from '../core/keys.ts';
+import { button, keyName, mac, make, pressed } from './parts.ts';
 import { readSaved, writeSaved } from './saved.ts';
 
 const SAVED = 'keys';
@@ -38,8 +38,8 @@ export function openKeys(root: HTMLDialogElement) {
     if (e.key === 'Tab' && !e.ctrlKey && !e.altKey) { wait(null); return; }
     e.preventDefault(); e.stopPropagation();
     if (e.key === 'Escape') { wait(null); return; }
-    const k = keyOf(e), r = assign(currentKeys(), waiting, k);
-    if (r && 'keys' in r) { set(r.keys); wait(null); } else note.textContent = r ? t.keys.taken(keyName(k), t.keys.action[r.taken]) : t.keys.unusable(keyName(k));
+    const k = pressed(e), r = assign(currentKeys(), waiting, k, mac());
+    if (r && 'keys' in r) { set(r.keys); wait(null); } else note.textContent = r ? t.keys.taken(keyName(k), t.keys.action[r.taken]) : t.keys.unusable(keyName(k), mac() ? '⌘' : 'Ctrl', mac() ? '⌥' : 'Alt');
   };
   draw(); root.showModal();
 }

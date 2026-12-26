@@ -65,7 +65,7 @@ export const en: Messages = {
   view: { show: 'View', title: 'Change code font size, tab width, the enlarged view and key bindings', font: 'Font size', tab: 'Tab width' },
   keys: {
     open: 'Key bindings…', title: 'Key bindings', press: 'Press a key (Esc to cancel)', reset: 'Reset to defaults', close: 'Close',
-    unusable: (key: string) => `${key} cannot be assigned. Use a function key, or a character with Ctrl or Alt.`,
+    unusable: (key: string, ctrl: string, alt: string) => `${key} cannot be assigned. Use a function key, or a character with ${ctrl} or ${alt}.`,
     taken: (key: string, what: string) => `${key} is used by "${what}".`,
     action: { next: 'Next conflict', prev: 'Previous conflict', stepNext: 'Next change', stepPrev: 'Previous change', easy: 'Next easy conflict', review: 'Toggle review and history', save, local: 'Take left', remote: 'Take right', localRemote: 'Both (left first)', remoteLocal: 'Both (right first)', base: 'Revert to base', edited: acceptEdited, empty: 'Empty it', none: 'Mark as open' },
   },

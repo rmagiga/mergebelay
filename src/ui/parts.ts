@@ -6,7 +6,9 @@ export const el = (id: string) => document.getElementById(id)!;
 
 /** 左右の名前と役割。git の状況が分かった後に書き換わる */
 export interface Who { names: Names; roles: Names }
-const mac = () => /^Mac/.test(navigator.platform);
+export const mac = () => /^Mac/.test(navigator.platform);
+/** 押したキーを、割り当てと同じ書き方にする */
+export const pressed = (e: KeyboardEvent) => keyOf(e, mac());
 /** 画面に出すキーの名前 */
 export const keyName = (k: string) => keyText(keyLabel(k), mac());
 export const make = (tag: string, cls = '', text = '') => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
@@ -44,11 +46,11 @@ export const dialogOpen = () => !!document.querySelector('dialog[open]');
 export function findKey(find: () => void) {
   window.addEventListener('keydown', e => {
     // 欄の中で押したときは、編集部品が先に使う
-    if (e.defaultPrevented || keyOf(e) !== 'Ctrl+f') return;
+    if (e.defaultPrevented || pressed(e) !== 'Ctrl+f') return;
     e.preventDefault(); if (!dialogOpen()) find();
   });
 }
 /** 別のファイルを開く Ctrl+O */
 export function openKey(run: () => void, on = () => true) {
-  window.addEventListener('keydown', e => { if (keyOf(e) !== 'Ctrl+o' || dialogOpen() || !on()) return; e.preventDefault(); run(); });
+  window.addEventListener('keydown', e => { if (pressed(e) !== 'Ctrl+o' || dialogOpen() || !on()) return; e.preventDefault(); run(); });
 }

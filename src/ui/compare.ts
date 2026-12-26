@@ -4,9 +4,8 @@ import { label } from '../core/text.ts';
 import { CompareWork, type CompareNotice } from '../app/compare-work.ts';
 import type { CompareHost } from '../app/host.ts';
 import type { Adapter, Editor } from './adapter.ts';
-import { keyOf } from '../core/keys.ts';
 import { currentKeys } from './keyset.ts';
-import { button, dialogOpen, el, findKey, make, openKey, toggle } from './parts.ts';
+import { button, dialogOpen, el, findKey, make, openKey, pressed, toggle } from './parts.ts';
 import { readSaved, writeSaved } from './saved.ts';
 import { tally } from './wording.ts';
 import type { ViewMenu } from './view-menu.ts';
@@ -84,12 +83,13 @@ export async function startCompare({ create }: Editor, host: CompareHost, name: 
   if (other) { el('other').hidden = false; el('other').onclick = () => void other(); openKey(() => void other()); }
   window.addEventListener('keydown', e => {
     if (e.isComposing || dialogOpen()) return;
-    const k = keyOf(e), d = k === currentKeys().next ? 1 : k === currentKeys().prev ? -1 : 0; if (d) { e.preventDefault(); e.stopPropagation(); work.move(d); }
+    const k = pressed(e), d = k === currentKeys().next ? 1 : k === currentKeys().prev ? -1 : 0; if (d) { e.preventDefault(); e.stopPropagation(); work.move(d); }
     if (!editable) return;
     const run = k === currentKeys().save ? () => void work.save() : k === currentKeys().local ? () => work.revert() : null;
     if (run) { e.preventDefault(); e.stopPropagation(); run(); return; }
     // 欄の中では編集部品が受け持つ。外では、右の欄に対して行う
-    if (e.ctrlKey && (e.key === 'z' || e.key === 'y') && !(e.target as HTMLElement).closest?.('#local, #remote, input, textarea')) { e.preventDefault(); e.key === 'z' ? ad.undoRight() : ad.redoRight(); }
+    const undo = k === 'Ctrl+z', redo = k === 'Ctrl+y' || k === 'Ctrl+Shift+z';
+    if ((undo || redo) && !(e.target as HTMLElement).closest?.('#local, #remote, input, textarea')) { e.preventDefault(); undo ? ad.undoRight() : ad.redoRight(); }
   }, true);
   findKey(() => ad.find());
   work.start(ad);

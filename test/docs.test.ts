@@ -18,6 +18,12 @@ test('英語の導入手順は、貼り付ける内容とキーが日本語版�
   assert.deepEqual(blocks(guide), blocks(ja));
   assert.equal(keys(ja).length, 10); assert.deepEqual(keys(guide), keys(ja));
 });
+test('macOS と Linux の導入手順は、日本語版と英語版で貼り付ける内容が同じで、画面の言葉に合う', () => {
+  const guide = read('docs/installation-macos-linux.md'), mine = read('docs/導入手順-macOS-Linux.md');
+  // 例の「<名前>」のほかは、言葉を除いて同じ
+  assert.doesNotMatch(guide, JAPANESE); assert.deepEqual(blocks(guide), blocks(mine));
+  for (const word of [en.page.save, en.page.regAdd, en.page.regRemove, en.start.gitAdd]) assert.ok(guide.includes(`"${word}"`), word);
+});
 test('英語の導入手順は、画面の言葉を画面のとおりに書く', () => {
   const guide = read('docs/installation.md'), g = en.gutter;
   for (const word of [en.page.save, en.page.cancel, g.takeRight, g.accept.replace('\n', ' '), g.next.replace('\n', ' ').replace(' ↓', ''), g.more.replace(' ▾', ''), en.view.show, en.keys.open, en.page.close, en.compare.next]) assert.ok(guide.includes(`"${word}"`), word);

@@ -80,7 +80,7 @@ const ja = {
   view: { show: '表示', title: 'コードの文字の大きさ、タブ幅、下の拡大欄、キー割り当てを変える', font: '文字の大きさ', tab: 'タブ幅' },
   keys: {
     open: 'キー割り当て…', title: 'キー割り当て', press: 'キーを押す(Esc で取りやめ)', reset: '標準に戻す', close: '閉じる',
-    unusable: (key: string) => `${key} は割り当てられません。F キーか、Ctrl か Alt を添えた文字を使ってください。`,
+    unusable: (key: string, ctrl: string, alt: string) => `${key} は割り当てられません。F キーか、${ctrl} か ${alt} を添えた文字を使ってください。`,
     taken: (key: string, what: string) => `${key} は「${what}」で使っています。`,
     action: { next: '次の競合', prev: '前の競合', stepNext: '次の変更', stepPrev: '前の変更', easy: '次の簡単な競合', review: '確認と履歴を開閉', save: '保存して終了', local: '左を採用', remote: '右を採用', localRemote: '両方(左が先)', remoteLocal: '両方(右が先)', base: '分岐前に戻す', edited: 'この内容で解決', empty: '空にする', none: '未解決に戻す' },
   },

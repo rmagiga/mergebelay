@@ -3,7 +3,7 @@
   --l: #1c5aa6; --lb: rgb(30 110 210 / 11%); --r: #1a6b40; --rb: rgb(30 150 80 / 13%); --c: #a8420c; --cb: rgb(232 112 40 / 15%); --o: #59616b; --ob: rgb(90 100 115 / 11%); --off: rgb(90 100 115 / 5%); --mv: rgb(140 90 200 / 22%);
   --faint: #8c959f; --hatch-a: #f6f7f9; --hatch-b: #e9ecf0; --wash: rgb(0 0 0 / 10%); --pick: #c4dcf7; --bar: #c3c9d0; --bar-hover: #8c959f; --shade: rgb(0 0 0 / 22%);
   --s-word: #770088; --s-text: #a11111; --s-num: #0f5c3c; --s-name: #0000e0; --s-type: #00665a; --s-note: #7d3a00;
-  --ui: "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", sans-serif; --mono: Consolas, "MS Gothic", monospace; --code-size: 13px; --code-line: 19px; --code-tab: 4; color-scheme: light dark; }
+  --ui: "Yu Gothic UI", "Hiragino Sans", "Noto Sans CJK JP", sans-serif; --mono: Consolas, Menlo, "MS Gothic", "DejaVu Sans Mono", "Noto Sans Mono CJK JP", monospace; --code-size: 13px; --code-line: 19px; --code-tab: 4; color-scheme: light dark; }
 @media (prefers-color-scheme: dark) { :root { --ink: #dfe3e8; --mute: #a9b1bb; --line: #3c4249; --soft: #26292d; --paper: #1d1f22; --hover: #31363c; --strong: #e1e5ea; --strong-hover: #ffffff; --on-strong: #1d2126; --bad: #ff9b91;
   --l: #85b8f7; --lb: rgb(60 130 225 / 20%); --r: #74cc9b; --rb: rgb(45 165 100 / 18%); --c: #f7a673; --cb: rgb(235 120 50 / 20%); --o: #a9b1bb; --ob: rgb(160 170 185 / 14%); --off: rgb(160 170 185 / 6%); --mv: rgb(175 130 240 / 30%);
   --faint: #7c858f; --hatch-a: #24272a; --hatch-b: #2d3135; --wash: rgb(255 255 255 / 12%); --pick: #2f4d70; --bar: #4c535b; --bar-hover: #7c858f; --shade: rgb(0 0 0 / 55%);

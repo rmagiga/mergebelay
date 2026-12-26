@@ -8,9 +8,17 @@ test('押したキーを、割り当てと同じ書き方にする', () => {
   assert.deepEqual([press('F7'), press('F7', 'shift'), press('S', 'ctrl', 'shift'), press('s', 'meta'), press('1', 'alt')], ['F7', 'Shift+F7', 'Ctrl+Shift+s', 'Ctrl+s', 'Alt+1']);
   assert.equal(keyLabel('Ctrl+Shift+s'), 'Ctrl+Shift+S');
 });
+test('macOS では、⌘ だけを Ctrl とみなし、Option で変わる文字は元のキーで読む', () => {
+  const mac = (key: string, code: string, ...mods: string[]) => keyOf({ key, code, ctrlKey: mods.includes('ctrl'), metaKey: mods.includes('meta'), altKey: mods.includes('alt'), shiftKey: mods.includes('shift') }, true);
+  assert.deepEqual([mac('¡', 'Digit1', 'alt'), mac('Dead', 'KeyE', 'alt'), mac('Œ', 'KeyQ', 'alt', 'shift'), mac('s', 'KeyS', 'meta')], ['Alt+1', 'Alt+e', 'Alt+Shift+q', 'Ctrl+s']);
+  // Control+F などは、macOS の編集のキーなので取らない
+  assert.equal(mac('f', 'KeyF', 'ctrl'), 'Control+f'); assert.equal(usable(mac('F7', 'F7', 'ctrl')), false);
+  for (const k of ['Ctrl+q', 'Ctrl+w', 'Ctrl+m', 'Ctrl+h']) { assert.equal(usable(k, true), false, k); assert.equal(usable(k), true, k); }
+  assert.equal(assign(DEFAULT_KEYS, 'next', 'Ctrl+q', true), null);
+});
 test('標準の割り当ては、すべて使えるキーで、重ならない', () => {
   const keys = ACTIONS.map(a => DEFAULT_KEYS[a]);
-  assert.ok(keys.every(usable)); assert.equal(new Set(keys).size, keys.length);
+  assert.ok(keys.every(k => usable(k) && usable(k, true))); assert.equal(new Set(keys).size, keys.length);
 });
 test('文字の入力や、編集で使うキーは割り当てられない', () => {
   for (const k of ['a', 'Shift+A', '1', 'Enter', 'Ctrl+Enter', 'Alt+Tab', 'Ctrl+Alt+e', 'Ctrl+ ', 'Shift', 'Ctrl+Control', 'Ctrl+z', 'Ctrl+y', 'Ctrl+Shift+z', 'Ctrl+c', 'Ctrl+v', 'Ctrl+x', 'Ctrl+a', 'Ctrl+f', 'Ctrl+g', 'F3', 'Shift+F3', 'Alt+F4']) assert.equal(usable(k), false, k);

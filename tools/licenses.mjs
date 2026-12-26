@@ -4,7 +4,6 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-const TARGET = 'x86_64-pc-windows-msvc';
 const text = f => readFileSync(f, 'utf8').replace(/^\ufeff/, '').replace(/\r\n?/g, '\n').trim();
 const MIT = `Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -25,12 +24,15 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.`;
 
 /** 文書を同梱していない部品。同じ配布元の文書か、宣言しているライセンスの標準の文を使う */
-const BORROW = { 'alloc-stdlib': 'alloc-no-stdlib', selectors: 'cssparser' };
+const BORROW = { 'alloc-stdlib': 'alloc-no-stdlib', selectors: 'cssparser', 'libappindicator-sys': 'libappindicator' };
 const STANDARD = { 'webview2-com': `MIT License\n\nCopyright (c) webview2-rs authors (https://github.com/wravery/webview2-rs)\n\n${MIT}` };
 STANDARD['webview2-com-sys'] = STANDARD['webview2-com'];
+// Linux と macOS だけで使う部品。著作権の表示は、それぞれのリポジトリの LICENSE から写した
+STANDARD.dlopen2 = `MIT License\n\nCopyright (c) 2017 Szymon Wieloch\nCopyright (C) 2019 Ahmed Masud <ahmed.masud@saf.ai>\nCopyright (C) 2022 OpenByte <development.openbyte@gmail.com>\n\n${MIT}`;
+for (const n of ['block2', 'dispatch2', 'objc2', 'objc2-app-kit', 'objc2-core-foundation', 'objc2-core-graphics', 'objc2-encode', 'objc2-exception-helper', 'objc2-foundation', 'objc2-io-surface', 'objc2-quartz-core', 'objc2-web-kit']) STANDARD[n] = `Copyright 2026 Mads Marquart\n\n${MIT}`;
 
-function crates() {
-  const m = JSON.parse(execFileSync('cargo', ['metadata', '--offline', '--locked', '--format-version', '1', '--filter-platform', TARGET, '--features', 'custom-protocol', '--manifest-path', 'src-tauri/Cargo.toml'], { encoding: 'utf8', maxBuffer: 1 << 28 }));
+function crates(target) {
+  const m = JSON.parse(execFileSync('cargo', ['metadata', '--offline', '--locked', '--format-version', '1', '--filter-platform', target, '--features', 'custom-protocol', '--manifest-path', 'src-tauri/Cargo.toml'], { encoding: 'utf8', maxBuffer: 1 << 28 }));
   const pkg = new Map(m.packages.map(p => [p.id, p])), node = new Map(m.resolve.nodes.map(n => [n.id, n])), seen = new Set();
   // 組み立てのときだけ動くもの(build、proc-macro)は配布物に入らない
   const walk = id => {
@@ -68,12 +70,14 @@ const section = ([body, ps]) => `${line}\n${ps.map(p => `${p.name} ${p.version} 
 /** npm のライブラリだけを含む配布物の表示 */
 export const npmLicenses = names => ['MergeBelay が使っているライブラリのライセンス / Libraries used by MergeBelay', ...[...grouped(modules(names))].map(section)].join('\n\n\n') + '\n';
 
-export function licenses() {
-  const list = [...modules(), ...crates()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
-  const loader = text('tools/webview2-sdk-license.txt');
+/** targets は、配布物に入る実行ファイルの種類。WebView2 の部品が入るのは Windows だけ */
+export function licenses(targets) {
+  const windows = targets.some(t => t.includes('windows')), rust = new Map(targets.flatMap(crates).map(p => [`${p.name} ${p.version}`, p]));
+  const list = [...modules(), ...rust.values()].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  const count = list.length + (windows ? 1 : 0);
   const parts = [`MergeBelay が使っているライブラリのライセンス
 
-この配布物には、次の ${list.length + 1} 個のライブラリと Rust の標準ライブラリが含まれる。
+この配布物には、次の ${count} 個のライブラリと Rust の標準ライブラリが含まれる。
 Rust の標準ライブラリの分は LICENSES-rust.html にある。
 MPL-2.0 のライブラリは変更せずに使っている。ソースコードは、それぞれに書いた場所と
 https://crates.io/ から入手できる。
@@ -82,8 +86,8 @@ This package contains the libraries listed below and the Rust standard library (
 MPL-2.0 libraries are used unmodified. Their source code is available at the location given for each
 and from https://crates.io/.`];
   parts.push(...[...grouped(list)].map(section));
-  parts.push(`${line}\nMicrosoft WebView2 SDK (WebView2Loader)\n${line}\n\n${loader}`);
-  return { text: parts.join('\n\n\n') + '\n', count: list.length + 1 };
+  if (windows) parts.push(`${line}\nMicrosoft WebView2 SDK (WebView2Loader)\n${line}\n\n${text('tools/webview2-sdk-license.txt')}`);
+  return { text: parts.join('\n\n\n') + '\n', count };
 }
 /** Rust の標準ライブラリの著作権表示。Rust の配布物に入っているものをそのまま使う */
 export function rustNotice() {
