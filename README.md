@@ -2,9 +2,20 @@
 
 「マージビレイ」と読む。競合を「確かめて戻れる」マージ専用ツール。設計と用語は `docs` フォルダにある。[English](README.en.md)
 
+## ダウンロード
+
+[最新のリリース](https://github.com/rmagiga/mergebelay/releases/latest) から、使う方を選ぶ。
+
+| ファイル | 内容 | 入れ方 |
+| --- | --- | --- |
+| `mergebelay-<版>-windows-x64.zip` | Windows 用のアプリ | 展開して好きなフォルダに置く。[導入手順](docs/導入手順.md) |
+| `mergebelay-<版>.vsix` | VS Code の拡張機能 | [VS Code で使う](#vs-code-で使う) |
+
+macOS と Linux 用の配布物はまだない。アプリには署名がないため、初めて開くときに Windows が警告を出すことがある。
+
 ## git から使う
 
-配布物を使う人向けの手順は [導入手順](docs/導入手順.md) にある。開発中のアプリを使うときは、製品用のアプリを作り、利用者の `.gitconfig` に次を書く。パスは `/` で区切る。
+配布物を使うときは、[導入手順](docs/導入手順.md) のとおりに設定する。開発中のアプリを使うときは、製品用のアプリを作り、利用者の `.gitconfig` に次を書く。パスは `/` で区切る。
 
 ```ini
 [merge]
@@ -110,13 +121,13 @@ Ctrl+F は、カーソルのある列の下端(Monaco は上端)に検索欄を�
 
 ## VS Code で使う
 
-```powershell
-npm run build:vscode
-```
+[最新のリリース](https://github.com/rmagiga/mergebelay/releases/latest) から `mergebelay-<版>.vsix` をダウンロードし、そのフォルダで次を実行する。版の部分は、ダウンロードしたファイルに合わせる。
 
 ```powershell
-code --install-extension release/mergebelay-0.1.2.vsix
+code --install-extension mergebelay-0.1.2.vsix
 ```
+
+VS Code の拡張機能の画面で、右上の「…」から「VSIX からのインストール…」を選んでも入る。自分で作るときは、[開発](#開発) の `npm run build:vscode` を使う。
 
 ソース管理の「変更の競合」にあるファイルを右クリックして「MergeBelay で競合を解決」を選ぶ。競合したファイルを開いているときは、コマンドパレットからも実行できる。「保存して終了」で、ファイルを書いて `git add` まで行う。途中でタブを閉じても、次に開くと続きから再開する。
 

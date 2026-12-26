@@ -1,10 +1,17 @@
 # MergeBelay
 
-A tool only for merging, where you can check your conflict resolutions and go back on them. The plan and design documents are in the `docs` folder and are written in Japanese.
+A tool only for merging, where you can check your conflict resolutions and go back on them. The design documents are in the `docs` folder and are written in Japanese.
 
-## Using it
+## Download
 
-To install the distributed package and register it with git, see the [installation guide](docs/installation.md). Windows only for now.
+Choose a file from the [latest release](https://github.com/rmagiga/mergebelay/releases/latest).
+
+| File | What it is | How to install |
+| --- | --- | --- |
+| `mergebelay-<version>-windows-x64.zip` | The app for Windows | Extract it into any folder. See the [installation guide](docs/installation.md), which also explains how to register it with git |
+| `mergebelay-<version>.vsix` | The VS Code extension | See [Using it in VS Code](#using-it-in-vs-code) |
+
+There are no macOS or Linux packages yet. The app is not signed, so Windows may show a warning the first time you open it.
 
 ## What it does
 
@@ -27,13 +34,13 @@ The app is in Japanese when the OS display language is Japanese, and in English 
 
 ## Using it in VS Code
 
-```powershell
-npm run build:vscode
-```
+Download `mergebelay-<version>.vsix` from the [latest release](https://github.com/rmagiga/mergebelay/releases/latest) and run this in the same folder. Change the version to match the file you downloaded.
 
 ```powershell
-code --install-extension release/mergebelay-0.1.2.vsix
+code --install-extension mergebelay-0.1.2.vsix
 ```
+
+You can also choose "Install from VSIX..." from the "..." menu at the top right of the Extensions view in VS Code. To build it yourself, use `npm run build:vscode` ([Development](#development)).
 
 Right-click a file under "Merge Changes" in Source Control and choose "Resolve Conflicts in MergeBelay". With a conflicted file open, you can also run it from the Command Palette. "Save & exit" writes the file and runs `git add`. If you close the tab midway, you continue from there the next time.
 
@@ -57,6 +64,7 @@ You need Node.js 24 or later and Rust. On Linux you also need the development pa
 | Test in the real app | `npm run test:app` |
 | Build the Windows package into `release` | `npm run package` |
 | Extract the package and follow the installation guide | `npm run test:package` |
+| Build the VS Code extension (VSIX) into `release` | `npm run build:vscode` |
 
 On GitHub, `npm run check` runs on every push. The app build on Windows and macOS runs only when started by hand or when a tag starting with `v` is pushed (`.github/workflows`).
 
