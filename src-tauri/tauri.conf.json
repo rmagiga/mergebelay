@@ -1,6 +1,6 @@
 {
   "productName": "MergeBelay",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "identifier": "local.mergebelay",
   "build": { "frontendDist": "../dist" },
   "app": {

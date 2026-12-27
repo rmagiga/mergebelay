@@ -3,7 +3,7 @@
   "displayName": "MergeBelay",
   "description": "%description%",
   "publisher": "local",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "license": "MIT",
   "private": true,
   "engines": { "vscode": "^1.100.0" },

@@ -127,7 +127,7 @@ You can change the keys under "View", then "Key bindings…". The keys act on th
 Download `mergebelay-<version>.vsix` from the [latest release](https://github.com/rmagiga/mergebelay/releases/latest) and run this in the same folder. Change the version to match the file you downloaded.
 
 ```powershell
-code --install-extension mergebelay-0.1.3.vsix
+code --install-extension mergebelay-0.1.4.vsix
 ```
 
 You can also choose "Install from VSIX..." from the "..." menu at the top right of the Extensions view in VS Code. To build it yourself, see the [development guide](development.md).
