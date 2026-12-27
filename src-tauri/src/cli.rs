@@ -11,8 +11,8 @@ const USAGE_EN: &str = "Usage:
   mergebelay                 Opens the start screen to compare or merge files
 
   --base     Common ancestor. If omitted or empty, the files are opened without a base
-  --local    Your side
-  --remote   Their side
+  --local    Left side
+  --remote   Right side
   --merged   File to write the result to
   --diff     Compare two files. Only the right (--remote) file can be edited and saved
   --name     File name shown in the compare view
@@ -33,9 +33,9 @@ const USAGE_JA: &str = "使い方:
   mergebelay --diff --local <ファイル> --remote <ファイル> [--name <名前>]
   mergebelay                 開始画面を開く。ファイルの比較やマージを選べる
 
-  --base     共通の元。省くか空なら、元がないものとして開く
-  --local    自分の側
-  --remote   相手の側
+  --base     分岐前の内容。省くか空なら、分岐前がないものとして開く
+  --local    左の内容
+  --remote   右の内容
   --merged   結果を書き込むファイル
   --diff     2つのファイルを比べる。直して保存できるのは、右(--remote)のファイルだけ
   --name     比較の画面に出すファイル名
@@ -45,9 +45,9 @@ const USAGE_JA: &str = "使い方:
 値は「--local=a.txt」の形でも渡せる。
 
 ほかのツールの引数も受けるので、git の設定でその場所をこのアプリにできる:
-  KDiff3:  [-m] -o <出力先> [<共通の元>] <自分の側> <相手の側>
-  Meld:    [--auto-merge] --output=<出力先> <自分の側> <共通の元> <相手の側>
-  出力先のない2ファイルは比べて見る。ほかの指定は無視する。
+  KDiff3:  [-m] -o <出力先> [<分岐前>] <左> <右>
+  Meld:    [--auto-merge] --output=<出力先> <左> <分岐前> <右>
+  出力先のない2ファイルは、比較だけする。ほかの指定は無視する。
   3ファイルで「-o」だけのときは、順が分からないので開かない。
 終了コード: 0 保存した / 1 中断した / 2 開けなかった";
 
@@ -139,7 +139,7 @@ fn compat(args: Vec<String>, extra: &[&str]) -> Result<HashMap<String, String>, 
         3 if !base_given => match (kdiff3, meld) {
             (true, false) => &["base", "local", "remote"],
             (false, true) => &["local", "base", "remote"],
-            _ => return Err(tr!("3つのファイルの順が決められません。KDiff3 の順(元、自分、相手)なら -m を、Meld の順(自分、元、相手)なら --output= を使ってください",
+            _ => return Err(tr!("3つのファイルの順が決められません。KDiff3 の順(分岐前、左、右)なら -m を、Meld の順(左、分岐前、右)なら --output= を使ってください",
                 "Cannot tell the order of the three files. Use -m for the KDiff3 order (base, local, remote), or --output= for the Meld order (local, base, remote)")),
         },
         n => return Err(tr!("ファイルの数が合いません: {n}", "Wrong number of files: {n}")),

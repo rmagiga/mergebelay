@@ -15,26 +15,26 @@ const ja = {
   sep: '・', gap: '　',
   /** 検索欄。左は、編集部品のライブラリが出す英語 */
   search: {
-    Find: '検索', Replace: '置き換える語', next: '次へ', previous: '前へ', all: 'すべて選ぶ', 'match case': '大文字と小文字を区別', regexp: '正規表現', 'by word': '単語単位',
-    replace: '置き換え', 'replace all': 'すべて置き換え', close: '閉じる', 'Go to line': '移る行', go: '移る',
-    'current match': '現在の一致', 'on line': '行', 'replaced match on line $': '$ 行目を置き換えました', 'replaced $ matches': '$ 件を置き換えました',
+    Find: '検索', Replace: '置き換え後の文字列', next: '次へ', previous: '前へ', all: 'すべて選ぶ', 'match case': '大文字と小文字を区別', regexp: '正規表現', 'by word': '単語単位',
+    replace: '置き換え', 'replace all': 'すべて置き換え', close: '閉じる', 'Go to line': '移動先の行', go: '移動',
+    'current match': '現在の一致箇所', 'on line': '行', 'replaced match on line $': '$ 行目を置き換えました', 'replaced $ matches': '$ 件を置き換えました',
   } as Record<string, string>,
   /** 日時の書き方 */
   locale: 'ja-JP',
 
   /** 画面の枠に、開いたときに入れる言葉 */
-  regDone: '登録しています。', regNone: '登録していません。', regElsewhere: '別の場所のアプリが登録されています。「登録する」で、このアプリに変わります。',
+  regDone: '登録しています。', regNone: '登録していません。', regElsewhere: '別の場所にあるアプリが登録されています。「登録する」を押すと、このアプリに置き換わります。',
   regOther: (v: string) => `今は ${v} が指定されています。登録すると置き換わり、解除すると戻ります。`,
   page: {
     title: 'マージ', prev: '前の競合', next: '次の競合', prevOpen: '前へ', nextOpen: '次の未解決', undo: '元に戻す', redo: 'やり直す', cancel: '中断', save, close: '閉じる',
     checkTitle: '消えたかもしれない変更、自動で取り込んだ所、判断の履歴', cancelTitle: '途中の内容を残して閉じる。出力先は変えない',
-    result: '結果', resultNote: '直接書き直せます', grip: '確認と履歴の幅', regTitle: 'git に登録する', regNote: '登録すると、git mergetool と git difftool でこのアプリが開きます。押すまで何も書き換えません。書き込むのは、git の全体設定の次の内容です。', regAdd: '登録する', regRemove: '登録を解除する', other: '別のファイル', goMerge: 'マージを始める', tabCompare: 'ファイルを比べる', tabPaste: '貼り付けて比べる', tabMerge: '3つをマージする', before: '変更前', after: '変更後', mine: '自分の側', theirs: '相手の側', origin: '共通の元(省けます)', saveTo: '結果の保存先', pasteGo: '比べる', pasted: '貼り付けた内容', stopTitle: 'このファイルは開けません', stopNote: 'ファイルは変更していません。',
+    result: '結果', resultNote: '直接書き直せます', grip: '確認と履歴の幅', regTitle: 'git に登録する', regNote: '登録すると、git mergetool と git difftool でこのアプリが開きます。「登録する」を押すまで、何も書き換えません。git の全体設定には、次の内容を書き込みます。', regAdd: '登録する', regRemove: '登録を解除する', other: '別のファイル', goMerge: 'マージを始める', tabCompare: 'ファイルを比べる', tabPaste: '貼り付けて比べる', tabMerge: '3つをマージする', before: '変更前', after: '変更後', mine: '左', theirs: '右', origin: '分岐前(省略可)', saveTo: '結果の出力先', pasteGo: '比べる', pasted: '貼り付けた内容', stopTitle: 'このファイルは開けません', stopNote: 'ファイルは変更していません。',
   },
 
   // 左右の名前と役割
   left: '左', right: '右', currentBranch: '今のブランチ',
   git: {
-    onto: '移動先(先に積んだコミットを含む)', myCommit: '自分のコミット', replay: (subject: string) => subject ? `積み直すコミット「${subject}」` : '積み直すコミット', rebaseNote: 'rebase では、右が自分の変更です',
+    onto: '移動先(先に積み直したコミットを含む)', myCommit: '自分のコミット', replay: (subject: string) => subject ? `積み直すコミット「${subject}」` : '積み直すコミット', rebaseNote: 'rebase では、右が自分の変更です',
     patch: 'パッチ', apply: (subject: string) => `適用する「${subject}」`, pick: (subject: string) => subject ? `取り込むコミット「${subject}」` : '取り込むコミット',
     reverted: (subject: string) => `取り消した後の内容${subject ? `「${subject}」` : ''}`, merging: '取り込むブランチ', stashed: '退避していた変更', operation: (from: string, to: string, op: string) => `${from} を ${to} へ(${op})`,
   },
@@ -54,12 +54,12 @@ const ja = {
   gutter: {
     takeRight: '採用 →', takeLeft: '← 採用', taken: '✓ 採用', takenBoth: '✓ 両方', accept: 'この内容\nで解決', next: '次の\n未解決 ↓', more: 'ほか ▾',
     takeTitle: (side: string, key: string) => `${side} を採用(${key})`, takeLabel: (where: string, side: string) => `${where}: ${side} を採用`,
-    acceptTitle: (key: string) => `手直しした内容で解決にする(${key})`, nextTitle: (key: string) => `次の未解決の競合へ(${key})`, moreTitle: 'ほかの選び方(右クリックでも開く)', moreLabel: (where: string) => `${where}: ほかの選び方`, bothLabel: (where: string) => `${where}: 両方を採用中。ほかの選び方`,
+    acceptTitle: (key: string) => `手直しした内容で解決する(${key})`, nextTitle: (key: string) => `次の未解決の競合へ(${key})`, moreTitle: 'ほかの選び方(右クリックでも開く)', moreLabel: (where: string) => `${where}: ほかの選び方`, bothLabel: (where: string) => `${where}: 両方を採用中。ほかの選び方`,
   },
 
   // 帯
   hint: {
-    typed: `手直し中です。まだ未解決です。よければ横の「${acceptEdited}」を押してください。`,
+    typed: `手直し中のため、まだ未解決です。よければ横の「${acceptEdited}」を押してください。`,
     open: '横の「採用」で選ぶか、中央の結果を直接書き直してください。',
     openStacked: '横の「採用」で選ぶか、下の結果を直接書き直してください。',
     done: '横の「採用」か、右クリックで選び直せます。',
@@ -68,20 +68,20 @@ const ja = {
     out: (name: string, base: string, to: string) => `分岐前の ${base} 行目は、${name} の ${to} 行目へ移っています。移った先も確かめてください。`,
     in: (name: string, base: string, to: string) => `${name} の ${to} 行目は、分岐前の ${base} 行目から移っています。`,
   },
-  compose: { show: '行を選んで組み立てる', hide: '行を閉じる', put: '結果に入れる', result: '結果に入る内容', none: '使う行に印を付けてください。', first: (name: string) => `${name} の行を先にする` },
+  compose: { show: '行を選んで組み立てる', hide: '組み立てを閉じる', put: '結果に入れる', result: '結果に入る内容', none: '使う行に印を付けてください。', first: (name: string) => `${name} の行を先にする` },
   showBase: '分岐前を見る', hideBase: '分岐前を閉じる', baseTitle: '分岐前の内容', baseEmpty: '分岐前は空でした',
   memo: {
-    show: 'メモ', has: 'メモあり', hide: 'メモを閉じる', label: 'この競合のメモ(解決レポートにも出る。保存して終了すると消える)', hint: '迷った理由や、確認したいこと', title: (n: number) => `メモ ${n} 件`,
+    show: 'メモ', has: 'メモあり', hide: 'メモを閉じる', label: 'この競合のメモ(解決レポートにも入る。「保存して終了」で消える)', hint: '迷った理由や、確認したいこと', title: (n: number) => `メモ ${n} 件`,
   },
   reason: {
-    show: '変更理由', hide: '理由を閉じる', loading: '調べています…', none: 'コミットはありません。', failed: 'コミットを調べられませんでした。',
-    whole: '行を特定できないため、このファイルを変えたコミットです。', by: (author: string, date: string, id: string) => `${author}・${date}・${id}`,
+    show: '変更理由', hide: '変更理由を閉じる', loading: '調べています…', none: 'コミットはありません。', failed: 'コミットを調べられませんでした。',
+    whole: '行を特定できないため、このファイルを変えたコミットを表示しています。', by: (author: string, date: string, id: string) => `${author}・${date}・${id}`,
   },
   view: { show: '表示', title: 'コードの文字の大きさ、タブ幅、下の拡大欄、キー割り当てを変える', font: '文字の大きさ', tab: 'タブ幅' },
   keys: {
-    open: 'キー割り当て…', title: 'キー割り当て', press: 'キーを押す(Esc で取りやめ)', reset: '標準に戻す', close: '閉じる',
-    unusable: (key: string, ctrl: string, alt: string) => `${key} は割り当てられません。F キーか、${ctrl} か ${alt} を添えた文字を使ってください。`,
-    taken: (key: string, what: string) => `${key} は「${what}」で使っています。`,
+    open: 'キー割り当て…', title: 'キー割り当て', press: 'キーを押してください(Esc でやめる)', reset: '標準に戻す', close: '閉じる',
+    unusable: (key: string, ctrl: string, alt: string) => `${key} は割り当てられません。F キーか、${ctrl}・${alt} と文字の組み合わせを使ってください。`,
+    taken: (key: string, what: string) => `${key} は「${what}」に割り当て済みです。`,
     action: { next: '次の競合', prev: '前の競合', stepNext: '次の変更', stepPrev: '前の変更', easy: '次の簡単な競合', review: '確認と履歴を開閉', save: '保存して終了', local: '左を採用', remote: '右を採用', localRemote: '両方(左が先)', remoteLocal: '両方(右が先)', base: '分岐前に戻す', edited: 'この内容で解決', empty: '空にする', none: '未解決に戻す' },
   },
   easy: {
@@ -89,20 +89,20 @@ const ja = {
     added: '左右とも行を足しただけです。', addedOpen: '左右とも行を足しただけです。両方残すなら、横の「ほか ▾」で順番を選びます。',
   },
   space: {
-    ignore: '空白を無視', title: '行の中の印で、字下げや空白だけの違いを示さない。内容は変わらない',
+    ignore: '空白を無視', title: '字下げや空白だけの違いに、行の中の印を付けない。内容は変わらない',
     side: (side: string) => `${side} は空白だけの変更です。`, between: '左右の違いは空白だけです。',
   },
   files: {
     count: (n: number) => `未解決のファイル ${n}`, now: '今', next: '次', note: '保存すると、git mergetool が次のファイルを開きます。', last: 'このファイルが最後です。',
   },
   compare: {
-    moved: (left: string, right: string) => `移動: 左の ${left} 行目は、右の ${right} 行目にあります。`, sync: '行を対応させる', syncTitle: '左と右で、対応する行をそれぞれ押してから使う。その2行が並ぶように比べ直す', synced: (l: number, r: number) => `左の ${l} 行目と右の ${r} 行目を対応させました。`, unsync: (n: number) => `対応を解除(${n})`, none: '違いは、除外した行だけです', skipped: (n: number) => `(除外 ${n})`, skip: '除外する行', skipTitle: '正規表現に合う行だけの違いは、灰色にして数えない。ファイルは変更しない', skipExample: '正規表現 例: ^Date:', broken: '除外する行の正規表現に誤りがあります。除外していません。', title: '比較', before: '変更前', after: '変更後', prev: '前の違い', next: '次の違い', position: (at: number, all: number) => `違い ${at} / ${all}`, editable: '右側(変更後)のファイルは直せます。左は変わりません。', cannot: { pasted: '見るだけの画面です。貼り付けた内容は保存しません。', temp: '見るだけの画面です。右側は一時ファイルなので、直しても残りません。', readonly: '見るだけの画面です。右側のファイルは読み取り専用です。' }, revert: '左の内容に戻す', revertTitle: '今の違いの右側を、左の内容にする', save: '保存', unsaved: ' ・ 未保存', unsavedAsk: '保存していません。もう一度押すと、変更を捨てます。', changedOutside: '開いた後にファイルが変わりました。もう一度「保存」を押すと上書きします。', saved: '保存しました。', saveFailed: (why: string) => `保存できません: ${why}`,
+    moved: (left: string, right: string) => `移動: 左の ${left} 行目は、右の ${right} 行目にあります。`, sync: '行を対応させる', syncTitle: '左と右で、対応する行をそれぞれ押してから使う。その2行が並ぶように比べ直す', synced: (l: number, r: number) => `左の ${l} 行目と右の ${r} 行目を対応させました。`, unsync: (n: number) => `対応を解除(${n})`, none: '違いは、除外した行だけです', skipped: (n: number) => `(除外 ${n})`, skip: '除外する行', skipTitle: '正規表現に合う行だけの違いは、灰色にして数えない。ファイルは変更しない', skipExample: '正規表現(例: ^Date:)', broken: '除外する行の正規表現に誤りがあります。除外していません。', title: '比較', before: '変更前', after: '変更後', prev: '前の違い', next: '次の違い', position: (at: number, all: number) => `違い ${at} / ${all}`, editable: '右側(変更後)のファイルは直せます。左側は変わりません。', cannot: { pasted: '見るだけの画面です。貼り付けた内容は保存しません。', temp: '見るだけの画面です。右側は一時ファイルなので、直しても残りません。', readonly: '見るだけの画面です。右側のファイルは読み取り専用です。' }, revert: '左の内容に戻す', revertTitle: '今の違いの右側を、左の内容にする', save: '保存', unsaved: ' ・ 未保存', unsavedAsk: '保存していません。もう一度押すと、変更を捨てます。', changedOutside: '開いた後にファイルが変わりました。もう一度「保存」を押すと上書きします。', saved: '保存しました。', saveFailed: (why: string) => `保存できません: ${why}`,
   },
-  zoom: { show: '下の拡大欄', none: '競合か取り込んだ所を選ぶと、ここに広く出ます。', empty: '行はありません' },
+  zoom: { show: '下の拡大欄', none: '競合か自動で取り込んだ所を選ぶと、ここに大きく表示します。', empty: '行はありません' },
   start: {
-    pick: '選ぶか、ここに落とす', save: '選ぶ', many: 'ファイルが多すぎます。枠の数までにしてください。', folder: 'フォルダは開けません。ファイルを落としてください。',
-    note: { compare: '2つそろうと、すぐに比べます。比べるだけでは、ファイルは変わりません。', paste: '貼った内容は保存しません。', merge: '保存先に書くのは、解き終えて保存したときだけです。' },
-    gitDone: '✓ git に登録済み。競合したら git mergetool で開きます。', gitNone: '競合したときに git から開くには、登録が必要です。', gitElsewhere: 'git には、別の場所のアプリが登録されています。', gitAdd: 'git に登録する…', gitShow: '登録の内容…',
+    pick: '選ぶか、ここにドロップ', save: '選ぶ', many: 'ファイルが多すぎます。枠の数までにしてください。', folder: 'フォルダは開けません。ファイルをドロップしてください。',
+    note: { compare: '2つそろうと、すぐに比べます。比べるだけでは、ファイルは変わりません。', paste: '貼り付けた内容は保存しません。', merge: '出力先に書き込むのは、解き終えて保存したときだけです。' },
+    gitDone: '✓ git に登録済み。競合したら git mergetool で開きます。', gitNone: '競合したときに git から開くには、登録が必要です。', gitElsewhere: 'git には、別の場所にあるアプリが登録されています。', gitAdd: 'git に登録する…', gitShow: '登録の内容…',
   },
   layout: { stack: '上下に並べる', title: '左右を上、結果を下に並べる' },
   onlyAuto: (key: string) => `競合はありません。自動で取り込んだ所は ${key} で順に見られます。`, identical: '左右に違いはありません。',
@@ -114,7 +114,7 @@ const ja = {
     added: (side: string) => `${side} で足した行が見当たりません`, removed: (side: string) => `${side} で消した行が残っています`, more: (n: number) => `ほか ${n} 行`,
     confirmSide: (side: string, n: number) => `${side} の ${n} 件を確認済みにする`, confirmAll: 'すべて確認済みにする', confirm: '確認済みにする',
     autoTitle: (all: number, unseen: number) => `自動で取り込んだ所 ${all} 件(未確認 ${unseen})`, autoNone: 'ありません。',
-    added_: (n: number) => `${n} 行を追加`, removed_: (n: number) => `${n} 行を削除`, replaced: (from: number, to: number) => `${from} 行 → ${to} 行`, changedTo: (choice: string) => `${choice}に変更`,
+    added_: (n: number) => `${n} 行を追加`, removed_: (n: number) => `${n} 行を削除`, replaced: (from: number, to: number) => `${from} 行 → ${to} 行`, changedTo: (choice: string) => `「${choice}」に変更`,
     prevChange: '前の変更', nextChange: '次の変更', stepTitle: '競合も含めて、すべての変更を順に見る', line: (n: number) => `${n} 行目`,
     care: (why: string) => `先に確認: ${why}`, fewer: '行が減る', near: '競合の近く',
     historyTitle: '判断の履歴', historyNone: 'まだありません。', now: '今の状態', back: 'これに戻す', backTitle: 'この箇所だけを戻す。ほかの箇所は変わらない',
@@ -138,22 +138,22 @@ const ja = {
     title: (file: string) => `${file} - マージ`,
     noFile: '競合のあるファイルを開いてから実行してください。',
     notConflict: 'このファイルに、git の未解決の競合はありません。',
-    oneSide: '片方で削除された競合は、この画面では解けません。git で残すか消すかを決めてください。',
-    unsaved: 'このファイルに、エディターで保存していない変更があります。保存するか元に戻してから、もう一度行ってください。',
+    oneSide: '片方でファイルが削除された競合は、この画面では解けません。git で残すか消すかを決めてください。',
+    unsaved: 'このファイルに、エディターで保存していない変更があります。保存するか変更を元に戻してから、もう一度実行してください。',
     cannotOpen: (why: string) => '開けません: ' + why,
   },
 
   // 知らせ
   notice: {
-    review: (n: number) => `確認が ${n} 件あります。${pressAgain}、このまま保存します`,
+    review: (n: number) => `未確認の警告が ${n} 件あります。${pressAgain}、このまま保存します`,
     saveFailed: (why: string) => '保存できません: ' + why,
-    outputChanged: `開いた後に、出力先のファイルがほかで変更されました。${pressAgain}、上書きします`,
+    outputChanged: `開いた後に、出力先のファイルが別の場所で変更されました。${pressAgain}、上書きします`,
     draftFailed: (why: string) => '途中保存ができません。閉じると、解きかけの内容は消えます: ' + why,
-    draftUnreadable: (why: string) => '途中保存を扱えません: ' + why,
+    draftUnreadable: (why: string) => '途中保存を利用できません: ' + why,
   },
   draft: {
     resumed: (when: string) => `${when} の続きから再開しました。`,
-    stale: (when: string) => `${when} の途中保存がありますが、元のファイルが変わったため使っていません。`,
+    stale: (when: string) => `${when} の途中保存がありますが、マージするファイルの内容が変わったため、使っていません。`,
     broken: '前回の途中保存は壊れていて読めないため、使っていません。',
     restart: '最初に戻す', discard: '途中保存を消す',
   },
@@ -161,7 +161,7 @@ const ja = {
   // ファイル
   file: { noBase: '分岐前なし', bom: '(BOM 付き)', mixed: '改行が混在' },
   unreadable: {
-    broken: (encoding: string) => `${encoding} の目印がありますが、内容が壊れています`, binary: '文字のファイルではありません(バイナリ)',
+    broken: (encoding: string) => `${encoding} の BOM がありますが、内容が壊れています`, binary: 'テキストファイルではありません(バイナリ)',
     iso2022: 'ISO-2022-JP のファイルには対応していません', unknown: '文字コードを判別できません',
   },
   unencodable: (line: number, char: string, encoding: string) => `${line} 行目の「${char}」は ${encoding} で保存できません`,

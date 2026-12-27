@@ -130,7 +130,7 @@ Open `mergebelay.exe` by itself to get the start window. You can start comparing
 
 - "Compare files": press the "Before" and "After" boxes to choose the files. The comparison opens as soon as both are chosen.
 - "Compare pasted text": paste text into the two boxes and press "Compare". This also works for content that is not in a file. Pasted text is not saved.
-- "Merge three files": choose yours, theirs and where to save the result, then press "Start merge". The base is optional, but without it every difference becomes a conflict.
+- "Merge three files": choose the left file, the right file and where to save the result, then press "Start merge". The base is optional, but without it every difference becomes a conflict.
 
 Ctrl+O also chooses the boxes in order, starting from the first empty one.
 

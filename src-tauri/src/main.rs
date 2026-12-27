@@ -118,7 +118,7 @@ fn git_register(args: State<Args>, change: Option<String>) -> Result<register::S
     // 書き換えるのは、ファイルを指定せずに開いた画面からだけ
     if !starting(args) { return Err(tr!("この画面からは登録できません", "Cannot register from this window")); }
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    let exe = exe.to_str().ok_or_else(|| tr!("このアプリの場所を文字にできません", "The location of this app is not valid text"))?;
+    let exe = exe.to_str().ok_or_else(|| tr!("このアプリの場所に、文字として扱えない名前が含まれています", "The location of this app is not valid text"))?;
     let config = register::Config(vec!["--global".into()]);
     match change.as_deref() { Some("add") => config.add(exe)?, Some("remove") => config.remove()?, _ => {} }
     config.state(exe)
@@ -261,7 +261,7 @@ fn quit(message: &str, code: i32) -> ! {
 
 #[cfg(windows)]
 fn no_webview() -> String {
-    tr!("画面の表示に使う Microsoft Edge WebView2 ランタイムが見つかりません。\nMicrosoft の公式ページから「エバーグリーン」版を導入してください。\nhttps://developer.microsoft.com/microsoft-edge/webview2/",
+    tr!("画面の表示に使う Microsoft Edge WebView2 ランタイムが見つかりません。\nMicrosoft の公式ページから「エバーグリーン」版をインストールしてください。\nhttps://developer.microsoft.com/microsoft-edge/webview2/",
         "The Microsoft Edge WebView2 Runtime, which draws the window, was not found.\nInstall the \"Evergreen\" version from Microsoft.\nhttps://developer.microsoft.com/microsoft-edge/webview2/")
 }
 #[cfg(target_os = "linux")]
